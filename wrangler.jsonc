@@ -1,5 +1,5 @@
 {
-  "name": "backrooms-multiplayer",
+  "name": "backrooms-lost-reality",
   "main": "server/room.js",
   "compatibility_date": "2026-11-01",
   "durable_objects": {
@@ -17,5 +17,6 @@
         "Room"
       ]
     }
-  ]
+  ],
+  "workers_dev": true
 }
