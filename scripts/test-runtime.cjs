@@ -38,6 +38,7 @@ assert.ok(html.includes('<script src="marvin-animations.js"></script>'));
 assert.ok(html.includes('id="crouch"'));
 assert.ok(html.includes("drawFirstPerson"));
 assert.ok(html.includes("drawRemote"));
+assert.ok(html.includes("drawRemote(g,mid,top,ww,hh,p,t/1000)"), "remote animation clock must use seconds");
 
 const server = fs.readFileSync("server/room.js", "utf8");
 assert.ok(server.includes("moving:m.moving===true"));
