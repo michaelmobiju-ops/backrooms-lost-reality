@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "ios:prepare": "node scripts/prepare-ios.cjs",
-    "server:deploy": "wrangler deploy"
+    "server:deploy": "wrangler deploy",
+    "test:runtime": "node scripts/test-runtime.cjs"
   },
   "dependencies": {
     "@capacitor/core": "^7.0.0",
