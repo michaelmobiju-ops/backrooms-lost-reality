@@ -1,0 +1,24 @@
+name: Runtime animation checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [feat/marvin-runtime-animations]
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check animation module
+        run: node --check marvin-animations.js
+      - name: Check game script and integration
+        run: node scripts/test-runtime.cjs
+      - name: Check server module syntax
+        run: node --input-type=module --check < server/room.js
+      - name: Check iOS preparation script
+        run: node --check scripts/prepare-ios.cjs
