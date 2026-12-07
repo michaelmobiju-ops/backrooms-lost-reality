@@ -21,7 +21,7 @@ export class Room extends DurableObject {
   const name=(url.searchParams.get("name")||"").trim().replace(/[\u0000-\u001f\u007f]/g,"").slice(0,20)||"Jogador "+slot;
   const [client,server]=Object.values(new WebSocketPair());
   this.ctx.acceptWebSocket(server);
-  const state={id:crypto.randomUUID(),name,slot,owner:mode==="create",started:false,x:1.5,y:1.5,a:0,level:0,dead:false,last:0};
+  const state={id:crypto.randomUUID(),name,slot,owner:mode==="create",started:false,x:1.5,y:1.5,a:0,level:0,dead:false,moving:false,sprint:false,crouch:false,light:true,action:"idle",last:0};
   server.serializeAttachment(state);
   this.send(server,{type:"welcome",version:2,id:state.id});
   this.broadcast();
@@ -49,7 +49,7 @@ export class Room extends DurableObject {
   if(!state.started||m.type!=="position")return;
   const now=Date.now();if(now-state.last<160)return;
   if(![m.x,m.y,m.a].every(Number.isFinite)||m.x<0||m.y<0||m.x>=19||m.y>=19||![0,1].includes(m.level))return;
-  ws.serializeAttachment({...state,x:m.x,y:m.y,a:m.a%(2*Math.PI),level:m.level,dead:m.dead===true,last:now});
+  const actions=["idle","walk","run","crouch","lantern-up","lantern-down","pickup","open-door","close-door","use-item","reload","damage","death"];const action=actions.includes(m.action)?m.action:"idle";ws.serializeAttachment({...state,x:m.x,y:m.y,a:m.a%(2*Math.PI),level:m.level,dead:m.dead===true,moving:m.moving===true,sprint:m.sprint===true,crouch:m.crouch===true,light:m.light!==false,action,last:now});
   this.broadcast();
  }
  webSocketClose(ws,code){try{ws.close(code===1006?1000:code)}catch{}this.broadcast(ws)}
